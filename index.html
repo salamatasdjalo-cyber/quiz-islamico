@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Islâmico</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+}
+
+.question {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.options label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+button {
+  background: #2c7be5;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #1a5fd1;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Quiz Islâmico</h1>
+
+<form id="quizForm">
+
+<div class="question">1. Por que o autor começou com Bismillah?</div>
+<div class="options">
+<label><input type="radio" name="q1" value="a"> Porque é tradição pessoal</label>
+<label><input type="radio" name="q1" value="b"> Porque as Surats começam com Bismillah (exceto Tawbah)</label>
+<label><input type="radio" name="q1" value="c"> Porque é obrigatório em cartas modernas</label>
+</div>
+
+<div class="question">2. Sheikh Ibn Hajar disse que as cartas do Nabi ﷺ começavam com Bismillah. (V/F)</div>
+<div class="options">
+<label><input type="radio" name="q2" value="v"> Verdadeiro</label>
+<label><input type="radio" name="q2" value="f"> Falso</label>
+</div>
+
+<div class="question">3. Quais são as 4 coisas que todos devem saber?</div>
+<div class="options">
+<label><input type="radio" name="q3" value="a"> Conhecimento, Implementação, Chamamento, Paciência</label>
+<label><input type="radio" name="q3" value="b"> Oração, Jejum, Zakat, Hajj</label>
+<label><input type="radio" name="q3" value="c"> Fé, Esperança, Amor, Caridade</label>
+</div>
+
+<div class="question">4. É permitido ter dúvidas no conhecimento essencial mencionado. (V/F)</div>
+<div class="options">
+<label><input type="radio" name="q4" value="v"> Verdadeiro</label>
+<label><input type="radio" name="q4" value="f"> Falso</label>
+</div>
+
+<div class="question">5. O que significa sabr na Sharia?</div>
+<div class="options">
+<label><input type="radio" name="q5" value="a"> Paciência em obediência, evitar o proibido e aceitar o destino</label>
+<label><input type="radio" name="q5" value="b"> Apenas suportar dificuldades físicas</label>
+<label><input type="radio" name="q5" value="c"> Ignorar problemas</label>
+</div>
+
+<div class="question">6. Tawhid Uluhiyyah significa:</div>
+<div class="options">
+<label><input type="radio" name="q6" value="a"> Allah é Criador</label>
+<label><input type="radio" name="q6" value="b"> Somente Allah merece adoração</label>
+<label><input type="radio" name="q6" value="c"> Nomes e atributos de Allah</label>
+</div>
+
+<div class="question">7. Qual é a maior proibição de Allah?</div>
+<div class="options">
+<label><input type="radio" name="q7" value="a"> Não rezar</label>
+<label><input type="radio" name="q7" value="b"> Shirk (associar algo a Allah)</label>
+<label><input type="radio" name="q7" value="c"> Comer alimentos proibidos</label>
+</div>
+
+<div class="question">8. Al-Wala’ wal-Bara’ significa amar e odiar por causa de Allah. (V/F)</div>
+<div class="options">
+<label><input type="radio" name="q8" value="v"> Verdadeiro</label>
+<label><input type="radio" name="q8" value="f"> Falso</label>
+</div>
+
+<div class="question">9. Qual é o objetivo principal da criação do ser humano?</div>
+<div class="options">
+<label><input type="radio" name="q9" value="a"> Prosperidade material</label>
+<label><input type="radio" name="q9" value="b"> Adorar Allah</label>
+<label><input type="radio" name="q9" value="c"> Dominar a natureza</label>
+</div>
+
+<div class="question">10. Os três tipos de Tawhid são Rububiyyah, Uluhiyyah e Asma wa Sifat. (V/F)</div>
+<div class="options">
+<label><input type="radio" name="q10" value="v"> Verdadeiro</label>
+<label><input type="radio" name="q10" value="f"> Falso</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">Ver Resultado</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkAnswers() {
+
+  const answers = {
+    q1: "b",
+    q2: "v",
+    q3: "a",
+    q4: "f",
+    q5: "a",
+    q6: "b",
+    q7: "b",
+    q8: "v",
+    q9: "b",
+    q10: "v"
+  };
+
+  let score = 0;
+
+  for (let q in answers) {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected && selected.value === answers[q]) {
+      score++;
+    }
+  }
+
+  document.getElementById("result").innerHTML =
+    `Você acertou ${score} de 10 perguntas`;
+}
+</script>
+
+</body>
+</html>
